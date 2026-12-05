@@ -3,23 +3,25 @@
 import React from 'react';
 import Link from 'next/link';
 import { Check, ArrowRight, Sparkles, Layers, TrendingUp, Cpu } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function EngagementModels() {
+  const { t } = useLanguage();
   const models = [
     {
-      title: 'Custom MVP & Web Build',
+      title: 'Custom Website & Business App',
       tagline: 'Fixed Milestone Delivery',
-      badge: 'Software Engineering',
+      badge: 'Digital Solutions',
       badgeColor: 'text-[#0062E6] bg-[#EFF6FF] border-blue-200',
       icon: Layers,
       highlight: false,
-      desc: 'Complete full-stack architecture built from scratch with sub-second performance, bank-grade auth, and clean code.',
+      desc: 'Complete custom platform built from scratch with fast loading speed, secure login, and reliable performance.',
       features: [
-        'Next.js 15, TypeScript & Tailwind CSS frontend',
-        'PostgreSQL database & secure API architecture',
-        'Interactive client portal sprint burndown tracking',
-        '30-day post-launch warranty & bug-fix SLA',
-        'Full source code ownership on your GitHub',
+        'Responsive, modern web & mobile-ready interface',
+        'Secure cloud data storage & business integrations',
+        'Interactive client portal progress tracking',
+        '30-day post-launch warranty & support SLA',
+        'Full ownership of your business platform',
       ],
       ctaText: 'Inquire for Custom Build',
       ctaUrl: '/contact?service=web-engineering',
@@ -68,10 +70,10 @@ export default function EngagementModels() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-blue-200 text-xs font-extrabold text-[#0062E6] uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Transparent Collaboration Models</span>
+            <span>{t('models.badge', 'Partnership Structures')}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0A224E] tracking-tight">
-            Flexible Partnership Engagements
+            {t('models.title', 'Flexible Engagement Models Built for Speed')}
           </h2>
           <p className="mt-3 text-[#475569] text-base">
             Choose the engagement model that matches your growth stage — from fixed-milestone web builds to continuous revenue retainers.

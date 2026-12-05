@@ -46,7 +46,7 @@ export default function ProductShowcase() {
       ],
       description:
         'A comprehensive cloud ERP & POS platform built for wholesalers and retail merchants. Features real-time multi-warehouse stock ledgers, automated GST invoice dispatch via WhatsApp, and low-inventory triggers.',
-      techStack: ['Next.js', 'PostgreSQL', 'Tailwind CSS', 'Cloud API', 'TypeScript'],
+      techStack: ['Cloud POS', 'Multi-Branch Stock', 'GST Billing', 'WhatsApp Alerts'],
       interactiveTabs: [
         {
           title: 'Smart Billing POS',
@@ -91,7 +91,7 @@ export default function ProductShowcase() {
       tagline: 'Intelligent Feedback Classification & Automated Response AI',
       category: 'ai',
       badge: 'AI / NLP Platform',
-      status: 'Live Vercel Deployment',
+      status: 'Live Production Platform',
       liveUrl: 'https://ai-review-system-bay.vercel.app',
       stats: [
         { label: 'Classification Speed', val: '180ms' },
@@ -99,8 +99,8 @@ export default function ProductShowcase() {
         { label: 'Sentiment Categories', val: 'Multi-Class' },
       ],
       description:
-        'A high-performance machine learning feedback engine. Ingests customer reviews across Google, Trustpilot, and apps to categorize sentiment, isolate product pain points, and generate automated context-aware replies.',
-      techStack: ['TypeScript', 'React', 'Next.js', 'NLP Pipeline', 'Tailwind'],
+        'A high-performance feedback intelligence engine. Ingests customer reviews across Google, Trustpilot, and apps to categorize sentiment, isolate product pain points, and generate automated context-aware replies.',
+      techStack: ['Smart Classification', 'Instant Feedback', 'Automated Replies', 'Sentiment Reports'],
       interactiveTabs: [
         {
           title: 'Real-Time Sentiment Classifier',
@@ -138,16 +138,16 @@ export default function ProductShowcase() {
       tagline: 'High-Performance Commercial Corporate Real Estate Hub',
       category: 'realestate',
       badge: 'Commercial Enterprise',
-      status: 'Live Vercel Deployment',
+      status: 'Live Production Portal',
       liveUrl: 'https://paras-business-park-2.vercel.app',
       stats: [
         { label: 'Page Load Speed', val: '0.6s' },
         { label: 'Inquiry Conversion', val: '+44%' },
-        { label: 'Architecture', val: 'Next.js 15' },
+        { label: 'Experience', val: 'Interactive 3D' },
       ],
       description:
         'Modern digital leasing and property presentation portal built for premium corporate office spaces. Features interactive floor plan navigators, virtual unit specs, and high-intent tenant inquiry capture funnels.',
-      techStack: ['TypeScript', 'Next.js', 'Tailwind CSS', 'Vercel Edge'],
+      techStack: ['Floor Navigator', 'Instant Loading', 'Leasing CRM', 'Mobile Ready'],
       interactiveTabs: [
         {
           title: 'Interactive Floor Specs',
@@ -219,16 +219,16 @@ export default function ProductShowcase() {
       tagline: 'Digital Showroom & Bespoke Interior Quotation Engine',
       category: 'ecommerce',
       badge: 'Interior Catalog',
-      status: 'Live Vercel Deployment',
+      status: 'Live Production Catalog',
       liveUrl: 'https://aameena-ferniture.vercel.app',
       stats: [
         { label: 'Catalog Assets', val: '120+ Items' },
         { label: 'Lead Velocity', val: '< 60 Sec' },
-        { label: 'Image Load', val: 'Instant WebP' },
+        { label: 'Image Load', val: 'Instant Load' },
       ],
       description:
         'Interactive digital showroom catalog enabling homeowners and corporate architects to explore custom living, bedroom, and office setups with direct WhatsApp quotation requests.',
-      techStack: ['JavaScript', 'Next.js', 'Tailwind CSS', 'WhatsApp API'],
+      techStack: ['Room Catalog', 'WhatsApp Quotes', 'Mobile Checkout', 'Fast Loading'],
       interactiveTabs: [
         {
           title: 'Bespoke Quotation Flow',
@@ -337,17 +337,7 @@ export default function ProductShowcase() {
                   {prod.tagline}
                 </p>
 
-                {/* Tech chips */}
-                <div className="flex flex-wrap gap-1">
-                  {prod.techStack.slice(0, 4).map((tech, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2 py-0.5 text-[10px] rounded bg-slate-100 text-slate-600 font-mono"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                {/* Capability chips removed for non-technical clarity */}
               </div>
             );
           })}
@@ -541,7 +531,7 @@ export default function ProductShowcase() {
                     <div className="text-slate-700 font-medium">Click a sample review or enter your own:</div>
                     <div className="flex flex-wrap gap-1.5">
                       <button
-                        onClick={() => handleRunSentiment('The Next.js website loads so fast and our lead volume doubled in 3 weeks!')}
+                        onClick={() => handleRunSentiment('The new website loads so fast and our lead volume doubled in 3 weeks!')}
                         className="px-2.5 py-1 rounded bg-white hover:bg-slate-100 border border-slate-200 text-[11px] text-slate-700 transition-colors"
                       >
                         Sample 1: &quot;Loads so fast and lead volume doubled!&quot;

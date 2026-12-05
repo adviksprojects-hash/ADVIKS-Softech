@@ -7,16 +7,12 @@ import {
   ArrowRight,
   ExternalLink,
   CheckCircle2,
-  Sparkles,
-  ShieldCheck,
-  Building2,
-  Cpu,
-  Lock,
-  Zap,
 } from 'lucide-react';
 import { INITIAL_WEBSITE_PROJECTS } from '@/lib/showcaseData';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function ProductsProvidedSection() {
+  const { t } = useLanguage();
   const products = INITIAL_WEBSITE_PROJECTS.filter((p) => p.showOnWebsite);
 
   return (
@@ -27,13 +23,16 @@ export default function ProductsProvidedSection() {
           <div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-blue-200 text-xs font-bold text-[#0062E6] uppercase tracking-wider mb-3">
               <Layers className="w-3.5 h-3.5 text-[#0062E6]" />
-              <span>Products Provided • In-House SaaS Platforms</span>
+              <span>{t('products.badge', 'Products Provided • Proprietary Platforms')}</span>
             </div>
             <h2 id="products-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0A224E] tracking-tight">
-              Proprietary Products &amp; Platforms
+              {t('products.title', 'Proprietary Products & Platforms')}
             </h2>
             <p className="mt-3 text-[#475569] text-sm sm:text-base max-w-2xl leading-relaxed">
-              Explore our production-grade in-house software products engineered for enterprise multi-branch operations and commercial leasing.
+              {t(
+                'products.subtitle',
+                'Explore our live software products designed for multi-branch business operations, automated billing, and commercial growth.'
+              )}
             </p>
           </div>
 
@@ -41,7 +40,7 @@ export default function ProductsProvidedSection() {
             href="/portfolio"
             className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0062E6] hover:text-[#0A224E] transition-colors self-start md:self-auto"
           >
-            <span>View All Production Platforms</span>
+            <span>{t('products.viewAll', 'View All Production Platforms')}</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
@@ -76,7 +75,7 @@ export default function ProductsProvidedSection() {
                 </p>
 
                 {/* Outcome Badges */}
-                <div className="space-y-1.5 mb-5">
+                <div className="space-y-1.5 mb-2">
                   {(prod.outcomePills || []).map((pill, pIdx) => {
                     const label = typeof pill === 'string' ? pill : pill?.label || '';
                     const isHighlight = typeof pill === 'object' && pill?.highlight;
@@ -94,18 +93,6 @@ export default function ProductsProvidedSection() {
                       </div>
                     );
                   })}
-                </div>
-
-                {/* Capabilities Tags */}
-                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-[#E2E8F0]">
-                  {(prod.tech || []).slice(0, 3).map((cap, cIdx) => (
-                    <span
-                      key={cIdx}
-                      className="px-2.5 py-1 text-[11px] rounded-lg bg-[#F8FAFC] text-slate-700 font-semibold border border-slate-200"
-                    >
-                      {cap}
-                    </span>
-                  ))}
                 </div>
               </div>
 

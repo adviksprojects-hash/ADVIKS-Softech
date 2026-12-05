@@ -18,19 +18,19 @@ export default function ProjectScopeEstimator() {
   const [selectedAddons, setSelectedAddons] = useState(['auth', 'db']);
 
   const platformOptions = [
-    { id: 'saas', name: 'Enterprise SaaS & Cloud ERP', baseDays: 30, tag: 'Full-Stack Microservices & Ledgers' },
-    { id: 'web', name: 'Sub-Second Web & Custom Portal', baseDays: 20, tag: 'Next.js 16 Edge Architecture' },
-    { id: 'mobile', name: 'Cross-Platform iOS & Android', baseDays: 35, tag: 'Offline-First Native Apps' },
+    { id: 'saas', name: 'Enterprise SaaS & Cloud ERP', baseDays: 30, tag: 'Multi-Branch Management & Ledgers' },
+    { id: 'web', name: 'Sub-Second Web & Custom Portal', baseDays: 20, tag: 'High-Speed Web & Portal Delivery' },
+    { id: 'mobile', name: 'Cross-Platform iOS & Android', baseDays: 35, tag: 'Offline-First Mobile Apps' },
     { id: 'growth', name: 'Performance Marketing & SEO Retainer', baseDays: 14, tag: 'ROAS Growth & High-Intent Funnels' },
   ];
 
   const availableAddons = [
-    { id: 'auth', label: 'RBAC Auth & Multi-Tenant Security', days: 4 },
-    { id: 'db', label: 'PostgreSQL Real-time Stock / Data Ledger', days: 6 },
-    { id: 'whatsapp', label: 'WhatsApp Business Cloud API Webhooks', days: 3 },
-    { id: 'payment', label: 'Payment Gateway Integration (UPI / Razorpay / Stripe)', days: 3 },
-    { id: 'audit', label: 'Legacy Codebase Audit & Website Revamp', days: 5 },
-    { id: 'seo', label: 'Technical SEO Schema & SSR Optimization', days: 4 },
+    { id: 'auth', label: 'Role-Based Access & Multi-Branch Security', days: 4 },
+    { id: 'db', label: 'Real-time Stock / Business Data Ledger', days: 6 },
+    { id: 'whatsapp', label: 'WhatsApp Business Cloud Alerts', days: 3 },
+    { id: 'payment', label: 'Payment Gateway Integration (UPI / Cards)', days: 3 },
+    { id: 'audit', label: 'Website Speed Audit & Revamp', days: 5 },
+    { id: 'seo', label: 'Technical SEO & Search Visibility Setup', days: 4 },
   ];
 
   const toggleAddon = (id) => {

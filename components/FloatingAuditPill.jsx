@@ -1,10 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Sparkles, ArrowRight, Zap, X } from 'lucide-react';
+import { Sparkles, ArrowRight, X } from 'lucide-react';
 import FreeAuditModal from '@/components/FreeAuditModal';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function FloatingAuditPill() {
+  const { t } = useLanguage();
   const [modalOpen, setModalOpen] = useState(false);
   const [minimized, setMinimized] = useState(false);
 
@@ -34,7 +36,7 @@ export default function FloatingAuditPill() {
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#EA580C]" />
             </span>
             <span className="text-[11px] font-black tracking-tight text-[#0A224E] hidden sm:inline">
-              Free Tech & Growth Audit
+              {t('audit.pillLabel', 'Free Business & Growth Audit')}
             </span>
             <span className="text-[11px] font-black tracking-tight text-[#0A224E] sm:hidden">
               Free Audit
@@ -46,7 +48,7 @@ export default function FloatingAuditPill() {
             onClick={() => setModalOpen(true)}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#EA580C] to-[#FF8800] hover:opacity-95 text-white text-[11px] font-extrabold shadow-sm transition-all"
           >
-            <span>Claim 30-Min Call</span>
+            <span>{t('audit.pillCta', 'Claim 30-Min Call')}</span>
             <ArrowRight className="w-3 h-3" />
           </button>
 

@@ -38,11 +38,15 @@ export default function AdminUserRoleManagementPage() {
   const [notification, setNotification] = useState(null);
 
   // Fetch users from Neon DB API
+  const loadUsers = async () => {
+    const res = await fetch('/api/admin/users');
+    return res.json();
+  };
+
   const fetchUsers = async () => {
     try {
       setLoading(true);
-      const res = await fetch('/api/admin/users');
-      const data = await res.json();
+      const data = await loadUsers();
       if (data.success) {
         setUsers(data.users || []);
       }
@@ -54,7 +58,23 @@ export default function AdminUserRoleManagementPage() {
   };
 
   useEffect(() => {
-    fetchUsers();
+    let active = true;
+    loadUsers()
+      .then((data) => {
+        if (active && data.success) {
+          setUsers(data.users || []);
+        }
+      })
+      .catch((err) => {
+        console.error('Failed to load users:', err);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   const showToast = (message, type = 'success') => {

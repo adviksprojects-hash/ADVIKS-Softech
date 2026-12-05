@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { useLanguage } from '@/context/LanguageContext';
 import {
   Layers,
   Database,
@@ -21,6 +22,7 @@ import {
 } from 'lucide-react';
 
 export default function EnterpriseSystemsSection() {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState('ERP'); // 'ERP' or 'CRM'
 
   const erpModules = [
@@ -126,10 +128,10 @@ export default function EnterpriseSystemsSection() {
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-blue-200 text-xs font-bold text-[#0062E6] uppercase tracking-wider mb-3">
             <Database className="w-3.5 h-3.5 text-[#0062E6]" />
-            <span>Enterprise Systems Architecture</span>
+            <span>{t('erp.badge', 'Unified Business Operations')}</span>
           </div>
           <h2 id="enterprise-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0A224E] tracking-tight">
-            ERP &amp; CRM Systems Explained
+            {t('erp.title', 'Enterprise ERP & Custom CRM Systems')}
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[#475569] leading-relaxed">
             Understand the core digital backbone that powers high-growth organizations. Explore how integrated centralized databases coordinate operations and accelerate revenue.

@@ -1,27 +1,45 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { useEmployeeAuth } from '@/context/EmployeeAuthContext';
+import { useLanguage } from '@/context/LanguageContext';
+import { isLanguageControllerUser } from '@/lib/i18n/permissions';
 import {
-  Users2,
   FolderKanban,
   ReceiptText,
-  LifeBuoy,
-  Kanban,
   ArrowUpRight,
-  TrendingUp,
   AlertTriangle,
-  CheckCircle2,
-  Clock,
   Code2,
   Megaphone,
   CheckSquare2,
-  Sparkles,
   IndianRupee,
+  Languages,
+  Globe,
+  ShieldCheck,
 } from 'lucide-react';
 
 export default function AdminOverviewPage() {
   const { tasks, projects, currentUser, expenseClaims = [] } = useEmployeeAuth();
+  const { settings, updateAdminSettings } = useLanguage();
+  const [langSaving, setLangSaving] = useState(false);
+  const [langNotice, setLangNotice] = useState('');
+
+  const canControlLanguages = isLanguageControllerUser(currentUser);
+
+  const handleQuickSwitchToggle = async (partial) => {
+    try {
+      setLangSaving(true);
+      setLangNotice('');
+      await updateAdminSettings(partial);
+      setLangNotice('Saved to Neon DB');
+      setTimeout(() => setLangNotice(''), 2500);
+    } catch (err) {
+      setLangNotice(err.message || 'Update failed');
+    } finally {
+      setLangSaving(false);
+    }
+  };
 
   const pendingClaims = expenseClaims.filter((c) => c.status === 'PENDING_APPROVAL');
   const pendingClaimsAmount = pendingClaims.reduce((acc, c) => acc + (Number(c.amount) || 0), 0);
@@ -157,6 +175,82 @@ export default function AdminOverviewPage() {
           );
         })}
       </div>
+
+      {/* EXCLUSIVE LANGUAGE CONTROL SWITCH: ONLY VISIBLE TO DHIRAJ, VIVEK & KAUSTUBH */}
+      {canControlLanguages && (
+        <div className="p-6 rounded-3xl bg-gradient-to-r from-[#EFF6FF] via-white to-[#FFF7ED] border border-blue-200 shadow-xs">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-[#0062E6]">
+                <Languages className="w-4 h-4 text-[#FF8800]" />
+                <span>Website Multi-Language Master Control (Dhiraj • Vivek • Kaustubh Only)</span>
+              </div>
+              <h2 className="text-lg font-extrabold text-[#0A224E]">
+                English, Hindi (हिंदी) &amp; Marathi (मराठी) Live Switch
+              </h2>
+              <p className="text-xs text-[#475569]">
+                Toggle website multi-language availability, switch the active site language, or edit translated text lines per file path. Member info remains in English.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              {/* Master Switch ON / OFF */}
+              <button
+                type="button"
+                disabled={langSaving}
+                onClick={() => handleQuickSwitchToggle({ multiLangEnabled: !settings.multiLangEnabled })}
+                className={`px-4 py-2.5 rounded-xl text-xs font-extrabold border transition-all flex items-center gap-2 cursor-pointer shadow-2xs ${
+                  settings.multiLangEnabled
+                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-700'
+                    : 'bg-slate-200 hover:bg-slate-300 text-slate-700 border-slate-300'
+                }`}
+              >
+                <Globe className="w-3.5 h-3.5" />
+                <span>{settings.multiLangEnabled ? 'Multi-Language: ON' : 'Multi-Language: OFF (EN Only)'}</span>
+              </button>
+
+              {/* Default Website Language Quick Switch */}
+              {settings.multiLangEnabled && (
+                <div className="inline-flex items-center bg-white border border-[#E2E8F0] rounded-xl p-1 text-xs font-bold shadow-2xs">
+                  {[
+                    { code: 'en', label: 'EN' },
+                    { code: 'hi', label: 'हिंदी' },
+                    { code: 'mr', label: 'मराठी' },
+                  ].map((opt) => (
+                    <button
+                      key={opt.code}
+                      type="button"
+                      disabled={langSaving}
+                      onClick={() => handleQuickSwitchToggle({ defaultLanguage: opt.code })}
+                      className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                        settings.defaultLanguage === opt.code
+                          ? 'bg-[#0062E6] text-white'
+                          : 'text-[#475569] hover:text-[#0A224E]'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <Link
+                href="/admin/languages"
+                className="px-4 py-2.5 rounded-xl bg-[#0A224E] hover:bg-[#0062E6] text-white text-xs font-extrabold transition-colors flex items-center gap-1.5 shadow-xs"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-[#FF8800]" />
+                <span>Open File &amp; Path Line Editor</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+          {langNotice && (
+            <div className="mt-3 text-[11px] font-bold text-emerald-700">
+              {langNotice}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* TWO TEAMS WORKLOAD SUMMARY: DEVELOPER VS MARKETING */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

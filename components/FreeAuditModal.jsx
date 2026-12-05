@@ -2,8 +2,10 @@
 
 import React, { useState } from 'react';
 import { X, Sparkles, ArrowRight, CheckCircle2, ShieldCheck, Loader2 } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function FreeAuditModal({ isOpen, onClose }) {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     websiteUrl: '',
     fullName: '',
@@ -65,10 +67,10 @@ export default function FreeAuditModal({ isOpen, onClose }) {
             </div>
 
             <h3 className="text-2xl font-black text-[#0A224E] tracking-tight">
-              Get Your Free Tech & Growth Audit
+              {t('audit.modalTitle', 'Get Your Free Website & Growth Audit')}
             </h3>
             <p className="text-xs text-[#475569] mt-1.5 leading-relaxed">
-              Drop your URL below. Our CTO & CMO will benchmark your page speed, Next.js architecture, Meta/Google ad tracking, and conversion funnel leaks within 24 hours.
+              Drop your URL below. Our team will benchmark your page speed, website experience, Meta/Google ad tracking, and conversion funnel leaks within 24 hours.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
@@ -122,8 +124,8 @@ export default function FreeAuditModal({ isOpen, onClose }) {
                   onChange={(e) => setFormData({ ...formData, auditType: e.target.value })}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] text-xs text-slate-800 focus:outline-none focus:border-[#0062E6] focus:bg-white transition-all"
                 >
-                  <option>Full-Funnel Audit (Tech Speed + ROAS + SEO)</option>
-                  <option>Website Speed & Next.js Architecture Audit</option>
+                  <option>Full-Funnel Audit (Speed + ROAS + SEO)</option>
+                  <option>Website Speed &amp; Conversion Audit</option>
                   <option>Meta & Google Ads Pixel / ROAS Audit</option>
                   <option>Local & Organic SEO Keyword Gap Audit</option>
                 </select>

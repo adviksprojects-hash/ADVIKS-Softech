@@ -23,8 +23,8 @@ export default function InfiniteMarquee() {
     { label: 'AI Review & Sentiment NLP', icon: Cpu, tag: 'Machine Learning', color: 'text-purple-600', bg: 'bg-purple-50' },
     { label: 'Google Search Intent & PMax', icon: Sparkles, tag: 'Growth', color: 'text-[#EA580C]', bg: 'bg-orange-50' },
     { label: 'WhatsApp Business API Webhooks', icon: Zap, tag: 'Automation', color: 'text-[#FF8800]', bg: 'bg-[#FFF7ED]' },
-    { label: 'Website Speed & Core Vitals Revamps', icon: Shield, tag: 'Optimization', color: 'text-[#0062E6]', bg: 'bg-[#EFF6FF]' },
-    { label: 'Sub-Second Edge Rendering', icon: Shield, tag: 'Performance', color: 'text-[#0062E6]', bg: 'bg-[#EFF6FF]' },
+    { label: 'Website Speed & Performance Revamps', icon: Shield, tag: 'Optimization', color: 'text-[#0062E6]', bg: 'bg-[#EFF6FF]' },
+    { label: 'Instant Page Speed Delivery', icon: Shield, tag: 'Performance', color: 'text-[#0062E6]', bg: 'bg-[#EFF6FF]' },
   ];
 
   return (

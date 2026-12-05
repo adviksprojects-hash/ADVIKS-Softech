@@ -205,23 +205,6 @@ export default async function ServiceDetailPage({ params }) {
                     </p>
                   </div>
 
-                  {/* Tech stack tags */}
-                  <div className="space-y-2">
-                    <span className="text-xs font-bold text-[#0A224E] uppercase tracking-wider block">
-                      Core Technology Stack &amp; Tooling
-                    </span>
-                    <div className="flex flex-wrap gap-2">
-                      {(service.techStack || []).map((t, idx) => (
-                        <span
-                          key={idx}
-                          className="px-3 py-1.5 rounded-xl bg-white text-slate-700 text-xs font-mono font-bold border border-slate-200 shadow-xs"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
                   {/* Guaranteed SLA metrics */}
                   <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
                     <span className="text-xs font-bold text-[#0A224E] uppercase tracking-wider block">
@@ -233,8 +216,8 @@ export default async function ServiceDetailPage({ params }) {
                         <span className="font-bold text-[#0A224E]">2 to 4 Week Sprints</span>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-500">Code Quality:</span>
-                        <span className="font-bold text-emerald-600">100% TypeScript Verified</span>
+                        <span className="text-slate-500">Delivery Standard:</span>
+                        <span className="font-bold text-emerald-600">100% Quality Assured</span>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-slate-500">Client Visibility:</span>

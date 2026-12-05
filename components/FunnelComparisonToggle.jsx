@@ -25,7 +25,7 @@ export default function FunnelComparisonToggle() {
       beforeSub: 'Slow bloated themes & legacy plugins causing 65%+ ad bounce rates on existing sites',
       beforeBad: true,
       afterVal: '0.4 Seconds',
-      afterSub: 'Sub-second Next.js edge overhaul maximizing Google Quality Scores & SEO ranking',
+      afterSub: 'Sub-second website speed overhaul maximizing Google Quality Scores & SEO ranking',
       afterGood: true,
     },
     {

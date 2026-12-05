@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import GoogleSignInButton from '@/components/GoogleSignInButton';
 import AdviksLogo from '@/components/AdviksLogo';
-import { ArrowLeft, ShieldCheck, Building2, Sparkles, AlertCircle, ShieldAlert, Lock } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, Building2, ShieldAlert, Lock } from 'lucide-react';
 
 function SignInContent() {
   const searchParams = useSearchParams();
@@ -47,7 +47,7 @@ function SignInContent() {
               <span>Access Denied: Unauthorized Account</span>
             </div>
             <p className="text-[11px] text-rose-600 leading-relaxed">
-              Your Google email is not on the authorized list for ADVIKS portals. Only pre-authorized executives, engineers, and registered clients with an active SOW can enter.
+              Your Google email is not on the authorized list for ADVIKS portals. Only pre-authorized executives, team members, and registered clients with an active SOW can enter.
             </p>
           </div>
         )}
@@ -87,7 +87,7 @@ function SignInContent() {
               <span className="text-[10px] text-slate-400 font-normal">Clients Only</span>
             </div>
             <GoogleSignInButton
-              callbackUrl="/dashboard"
+              callbackUrl={callbackUrl.startsWith('/dashboard') ? callbackUrl : '/dashboard'}
               label="Sign in with Client Google Account"
               roleHint="client"
             />
@@ -97,12 +97,12 @@ function SignInContent() {
             <div className="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-2 flex items-center justify-between">
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-amber-500" />
-                <span>Executive & Admin Access</span>
+                <span>Executive &amp; Admin Access</span>
               </span>
               <span className="text-[10px] text-amber-600 font-normal font-mono">@advikssoftech.com</span>
             </div>
             <GoogleSignInButton
-              callbackUrl="/admin"
+              callbackUrl={callbackUrl.startsWith('/admin') ? callbackUrl : '/admin'}
               label="Sign in with Officer Google Account"
               roleHint="admin"
               className="border-slate-300 bg-slate-50 hover:bg-slate-100"
@@ -117,7 +117,7 @@ function SignInContent() {
             <span>Multi-Tenant Security Enforcement</span>
           </div>
           <p className="text-[10px] text-slate-500 leading-relaxed">
-            All logins are cryptographically checked against verified role registries in Neon PostgreSQL. Unapproved emails are rejected automatically.
+            All logins are verified against authorized role records in our secure account registry. Unapproved emails are rejected automatically.
           </p>
         </div>
 

@@ -4,10 +4,12 @@ import { useState, useMemo, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { GithubIcon, InstagramIcon, LinkedinIcon } from '@/components/SocialIcons';
+import { useLanguage } from '@/context/LanguageContext';
+import { InstagramIcon, LinkedinIcon } from '@/components/SocialIcons';
 import { Mail, MessageSquare, MapPin, Send, CheckCircle2, AlertCircle, Loader2, ArrowRight, Globe, Phone } from 'lucide-react';
 
 function ContactFormContent() {
+  const { t } = useLanguage();
   const searchParams = useSearchParams();
   const preselectedService = searchParams.get('service');
   const initialService = useMemo(() => {
@@ -68,9 +70,12 @@ function ContactFormContent() {
       {/* Contact Details Card */}
       <div className="lg:col-span-5 space-y-8">
         <div className="p-8 rounded-3xl border border-[#E2E8F0] bg-white shadow-xs space-y-6">
-          <h3 className="text-xl font-extrabold text-[#0A224E]">Direct Contacts</h3>
+          <h3 className="text-xl font-extrabold text-[#0A224E]">{t('contact.title', 'Direct Contacts')}</h3>
           <p className="text-sm text-[#475569] leading-relaxed">
-            Have an RFP, urgent consultation, or marketing inquiry? Reach out directly via WhatsApp, email, or our verified social channels.
+            {t(
+              'contact.subtitle',
+              'Have an inquiry, urgent consultation, or marketing request? Reach out directly via WhatsApp, email, or our verified social channels.'
+            )}
           </p>
 
           <div className="space-y-4 pt-2">
@@ -85,7 +90,7 @@ function ContactFormContent() {
                 <MessageSquare className="w-5 h-5" />
               </div>
               <div>
-                <div className="text-[11px] text-[#EA580C] font-extrabold uppercase tracking-wider">Fastest Response</div>
+                <div className="text-[11px] text-[#EA580C] font-extrabold uppercase tracking-wider">{t('contact.fastestResponse', 'Fastest Response')}</div>
                 <div className="text-sm font-extrabold text-[#0A224E] group-hover:text-[#EA580C] transition-colors flex items-center gap-1">
                   <span>Chat on WhatsApp: +91 93707 50263</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -111,7 +116,7 @@ function ContactFormContent() {
                     href="tel:+919325646429"
                     className="block text-sm font-bold text-[#0A224E] hover:text-[#0062E6] transition-colors"
                   >
-                    +91 93256 46429 <span className="text-[11px] text-slate-400 font-normal">(Technical Architecture)</span>
+                    +91 93256 46429 <span className="text-[11px] text-slate-400 font-normal">(Product &amp; Solutions)</span>
                   </a>
                 </div>
               </div>
@@ -316,7 +321,7 @@ function ContactFormContent() {
                     <option value="VyaparStock ERP / Custom Billing">VyaparStock ERP / Custom Billing</option>
                     <option value="AI Sentiment & NLP System">AI Sentiment & NLP System</option>
                     <option value="Technical SEO & Search Dominance">Technical SEO & Search Dominance</option>
-                    <option value="Dedicated Full-Stack Pod">Dedicated Full-Stack Pod</option>
+                    <option value="Dedicated Solutions Team">Dedicated Solutions Team</option>
                   </select>
                 </div>
 
@@ -348,7 +353,7 @@ function ContactFormContent() {
                   required
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Tell us about your target features, deadlines, or existing tech stack..."
+                  placeholder="Tell us about your project goals, deadlines, or business requirements..."
                   className="w-full px-4 py-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm text-[#0A224E] focus:outline-hidden focus:border-[#0062E6] focus:bg-white transition-colors"
                 />
               </div>
@@ -366,7 +371,7 @@ function ContactFormContent() {
                 ) : (
                   <>
                     <Send className="w-4 h-4" />
-                    <span>Submit Project Inquiry</span>
+                    <span>{t('contact.submitBtn', 'Submit Project Inquiry')}</span>
                   </>
                 )}
               </button>

@@ -32,22 +32,22 @@ export default function GrowthFunnelMatrix() {
       tactics: [
         { label: 'Google Search Intent', detail: 'Zero-waste negative keyword filtering targeting transactional commercial keywords.' },
         { label: 'Meta AI Lookalikes', detail: 'Advanced custom audience seeding trained on high-LTV past customer data.' },
-        { label: 'Technical SEO Architecture', detail: 'Programmatic Next.js SSR metadata and JSON-LD schema for Google Rich Snippets.' },
+        { label: 'Technical SEO Architecture', detail: 'Structured search metadata and schema for Google Rich Snippets.' },
       ],
       kpi: 'Average 34% Lower Cost-Per-Click (CPC)',
     },
     {
       step: '02',
       title: 'Sub-Second Conversion',
-      subtitle: 'Frictionless Code-Backed Funnels',
+      subtitle: 'Frictionless Custom Funnels',
       icon: Zap,
       color: 'amber',
       badge: 'Conversion Rate Optimization',
       headline: 'Turn Up to 3x More Visitors Into Paying Customers',
       description:
-        'Standard agency landing pages take 3-5 seconds to load, losing half the paid clicks before the page renders. Our Next.js funnels load in 600ms flat.',
+        'Standard agency landing pages take 3-5 seconds to load, losing half the paid clicks before the page renders. Our high-speed funnels load in under 1 second.',
       tactics: [
-        { label: 'Sub-Second Edge Rendering', detail: 'Pre-rendered static assets deployed across global edge networks.' },
+        { label: 'Instant Page Delivery', detail: 'Fast-loading static pages delivered reliably across regions.' },
         { label: 'A/B Headline Testing', detail: 'Multi-variant testing of value propositions, hero CTAs, and trust badges.' },
         { label: 'Mobile-First Form Friction Removal', detail: 'One-tap auto-fill inputs, localized currency, and instant validation.' },
       ],

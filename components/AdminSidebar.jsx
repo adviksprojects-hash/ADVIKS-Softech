@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import AdviksLogo from '@/components/AdviksLogo';
 import { useEmployeeAuth } from '@/context/EmployeeAuthContext';
+import { isLanguageControllerUser } from '@/lib/i18n/permissions';
 import EmployeeLoginModal from '@/components/EmployeeLoginModal';
 import {
   LayoutDashboard,
@@ -23,6 +24,7 @@ import {
   Users,
   Globe,
   IndianRupee,
+  Languages,
 } from 'lucide-react';
 
 export default function AdminSidebar() {
@@ -30,8 +32,13 @@ export default function AdminSidebar() {
   const { currentUser, logout } = useEmployeeAuth();
   const [showLoginModal, setShowLoginModal] = useState(false);
 
+  const canControlLanguages = isLanguageControllerUser(currentUser);
+
   const navItems = [
     { name: 'Executive Overview', href: '/admin', icon: LayoutDashboard },
+    ...(canControlLanguages
+      ? [{ name: 'Website Languages (EN/HI/MR)', href: '/admin/languages', icon: Languages, badge: '3-Lead' }]
+      : []),
     { name: 'Users & DB Roles', href: '/admin/users', icon: Users, badge: 'RBAC' },
     { name: 'CFO Finance & Reimbursements', href: '/admin/finance', icon: IndianRupee },
     { name: 'Sprint Tasks & Velocity', href: '/admin/tasks', icon: CheckSquare2 },

@@ -525,7 +525,9 @@ export function EmployeeAuthProvider({ children }) {
 
   // Sync authenticated NextAuth Google session into state & set cookie
   useEffect(() => {
-    if (session?.user) {
+    if (!session?.user) return;
+
+    const timer = setTimeout(() => {
       if (session.user.role === 'ADMIN') {
         const googleAdmin = {
           id: session.user.id || 'admin-google',
@@ -540,6 +542,9 @@ export function EmployeeAuthProvider({ children }) {
         setCurrentUser(googleAdmin);
         if (typeof document !== 'undefined') {
           document.cookie = 'adviks_emp_auth=true; path=/; max-age=2592000; SameSite=Lax';
+          if (session.user.email) {
+            document.cookie = `adviks_emp_email=${encodeURIComponent(session.user.email)}; path=/; max-age=2592000; SameSite=Lax`;
+          }
         }
       } else if (session.user.role === 'CLIENT') {
         const googleClient = {
@@ -555,7 +560,9 @@ export function EmployeeAuthProvider({ children }) {
           document.cookie = 'adviks_clt_auth=true; path=/; max-age=2592000; SameSite=Lax';
         }
       }
-    }
+    }, 0);
+
+    return () => clearTimeout(timer);
   }, [session]);
 
   // Synchronize persisted client-side state after initial hydration to prevent SSR mismatch
@@ -564,7 +571,11 @@ export function EmployeeAuthProvider({ children }) {
       try {
         const storedUser = localStorage.getItem('adviks_employee_user');
         if (storedUser) {
-          setCurrentUser(JSON.parse(storedUser));
+          const parsedUser = JSON.parse(storedUser);
+          setCurrentUser(parsedUser);
+          if (typeof document !== 'undefined' && parsedUser?.email) {
+            document.cookie = `adviks_emp_email=${encodeURIComponent(parsedUser.email)}; path=/; max-age=2592000; SameSite=Lax`;
+          }
         }
 
         const storedTeam = localStorage.getItem('adviks_team_profiles');
@@ -921,6 +932,9 @@ export function EmployeeAuthProvider({ children }) {
     setCurrentUser(userObj);
     if (typeof document !== 'undefined') {
       document.cookie = 'adviks_emp_auth=true; path=/; max-age=2592000; SameSite=Lax';
+      if (memberEmail) {
+        document.cookie = `adviks_emp_email=${encodeURIComponent(memberEmail)}; path=/; max-age=2592000; SameSite=Lax`;
+      }
     }
     try {
       localStorage.setItem('adviks_employee_user', JSON.stringify(userObj));
@@ -935,6 +949,7 @@ export function EmployeeAuthProvider({ children }) {
     setCurrentUser(null);
     if (typeof document !== 'undefined') {
       document.cookie = 'adviks_emp_auth=; path=/; max-age=0;';
+      document.cookie = 'adviks_emp_email=; path=/; max-age=0;';
     }
     try {
       localStorage.removeItem('adviks_employee_user');

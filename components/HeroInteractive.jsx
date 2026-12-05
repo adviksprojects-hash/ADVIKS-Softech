@@ -21,8 +21,8 @@ export default function HeroInteractive() {
       cmd: 'adviks.deploy("VyaparStock_Billing_SaaS")',
       status: 'ONLINE • 24ms',
       outputLines: [
-        'Compiled Next.js 15 edge runtime with microsecond response.',
-        'PostgreSQL multi-tenant GST ledger synchronized.',
+        'High-speed business portal online with instant response.',
+        'Multi-branch GST billing ledger synchronized.',
         'Automated WhatsApp invoice dispatch gateway: CONNECTED.',
       ],
       metric: '99.98% SLA Uptime',

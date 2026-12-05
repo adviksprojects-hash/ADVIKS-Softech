@@ -1,9 +1,11 @@
 'use client';
 
 import React from 'react';
-import { Building2, Layers, Cpu, ShoppingBag, Sparkles, Home, Utensils } from 'lucide-react';
+import { Building2, Layers, Cpu, Home } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function ClientTrustStrip() {
+  const { t } = useLanguage();
   const deployments = [
     {
       name: 'VyaparStock Cloud',
@@ -56,7 +58,7 @@ export default function ClientTrustStrip() {
     <div className="w-full pt-10 pb-6">
       <div className="text-center mb-6">
         <span className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500">
-          Trusted Production Deployments & Verified Client Ecosystems
+          {t('trust.heading', 'Trusted Production Deployments & Verified Client Ecosystems')}
         </span>
       </div>
 

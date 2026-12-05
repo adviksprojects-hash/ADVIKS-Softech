@@ -6,6 +6,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ProjectScopeEstimator from '@/components/ProjectScopeEstimator';
 import { useEmployeeAuth } from '@/context/EmployeeAuthContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { INITIAL_WEBSITE_SERVICES } from '@/lib/showcaseData';
 import {
   Code2,
@@ -45,6 +46,7 @@ const iconMap = {
 
 export default function ServicesPage() {
   const { websiteServices } = useEmployeeAuth();
+  const { t } = useLanguage();
 
   const services =
     websiteServices && websiteServices.length > 0
@@ -68,17 +70,20 @@ export default function ServicesPage() {
           <div className="text-center max-w-3xl mx-auto mb-16">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-blue-200 text-xs font-extrabold text-[#0062E6] mb-6">
               <Sparkles className="w-3.5 h-3.5 text-[#FF8800]" />
-              <span>Full-Spectrum Digital Agency Capabilities</span>
+              <span>{t('services.badge', 'Service Directory')}</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#0A224E] tracking-tight">
-              Engineering Resilient Software &amp; Scaling Revenue
+              {t('services.title', 'Software Solutions & Growth Marketing Services')}
             </h1>
             <p className="mt-4 text-base sm:text-lg text-[#475569] leading-relaxed">
-              We bridge software development with customer acquisition. Explore our specialized engineering and performance growth pods below.
+              {t(
+                'services.subtitle',
+                'We bridge software delivery with customer acquisition. Explore our specialized digital solution and performance growth capabilities below.'
+              )}
             </p>
           </div>
 
-          {/* PILLAR 1: TECHNOLOGY & ENGINEERING */}
+          {/* PILLAR 1: SOFTWARE & SOLUTIONS */}
           <section className="mb-24">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-4 border-b border-[#E2E8F0]">
               <div className="flex items-center gap-3">
@@ -87,15 +92,18 @@ export default function ServicesPage() {
                 </div>
                 <div>
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A224E]">
-                    Technology &amp; Engineering Services
+                    {t('services.pillar1.title', 'Digital Product & Software Solutions')}
                   </h2>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Sub-second Next.js 16 platforms, mobile apps, database architecture, and applied AI.
+                    {t(
+                      'services.pillar1.subtitle',
+                      'High-speed web platforms, mobile apps, business automation, and smart customer intelligence.'
+                    )}
                   </p>
                 </div>
               </div>
               <span className="text-xs font-mono font-bold text-[#0062E6] bg-[#EFF6FF] px-3 py-1 rounded-full border border-blue-200 self-start sm:self-auto">
-                {techServices.length} Engineering Capabilities
+                {techServices.length} Core Capabilities
               </span>
             </div>
 
@@ -177,7 +185,7 @@ export default function ServicesPage() {
                 </div>
                 <div>
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A224E]">
-                    Growth &amp; Digital Marketing Services
+                    {t('services.pillar2.title', 'Growth & Digital Marketing Services')}
                   </h2>
                   <p className="text-xs text-slate-500 mt-0.5">
                     Meta &amp; Google Ads ROAS scaling, local SEO dominance, CRO funnels, and B2B inbound pipelines.

@@ -123,7 +123,7 @@ function EditProfileForm({ member, onClose }) {
           type="text"
           value={skillsText}
           onChange={(e) => setSkillsText(e.target.value)}
-          placeholder="e.g. Next.js 16, Cloud DevOps, High Concurrency, Neon DB"
+          placeholder="e.g. Product Strategy, Client Growth, Operations"
           className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0062E6] transition-all"
         />
         <p className="text-[11px] text-slate-500 mt-1">

@@ -222,7 +222,7 @@ export default function MarketingRoiCalculator() {
               <div className="p-3.5 rounded-xl bg-[#EFF6FF] border border-blue-200 text-xs text-[#0A224E] mb-6 flex items-start gap-2.5">
                 <Zap className="w-4 h-4 text-[#0062E6] shrink-0 mt-0.5" />
                 <span>
-                  <strong>Compound SEO Effect:</strong> Unlike traditional ads that stop when budget pauses, our Next.js technical SEO permanently elevates your search rankings.
+                  <strong>Compound SEO Effect:</strong> Unlike traditional ads that stop when budget pauses, our search optimization permanently elevates your organic rankings.
                 </span>
               </div>
 

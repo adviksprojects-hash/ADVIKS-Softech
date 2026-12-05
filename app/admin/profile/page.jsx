@@ -260,7 +260,7 @@ function ProfileEditorForm({ currentMember }) {
                   type="text"
                   value={newSkillInput}
                   onChange={(e) => setNewSkillInput(e.target.value)}
-                  placeholder="Type new skill (e.g. Next.js 16, Neon DB) & press Add..."
+                  placeholder="Type new skill (e.g. Product Strategy, Growth Operations) & press Add..."
                   className="flex-1 px-3.5 py-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#0A224E] focus:outline-none focus:ring-2 focus:ring-[#0062E6]"
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') {
@@ -303,7 +303,7 @@ function ProfileEditorForm({ currentMember }) {
               <div>
                 <label className="block text-[11px] font-bold text-[#475569] mb-1 flex items-center gap-1.5">
                   <Globe className="w-3.5 h-3.5 text-[#EA580C]" />
-                  <span>Personal Portfolio / Vercel Domain</span>
+                  <span>Personal Portfolio Website URL</span>
                 </label>
                 <input
                   type="url"

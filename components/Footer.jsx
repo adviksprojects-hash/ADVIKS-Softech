@@ -1,9 +1,14 @@
+'use client';
+
 import Link from 'next/link';
 import { Mail, MapPin, ArrowUpRight } from 'lucide-react';
 import AdviksLogo from '@/components/AdviksLogo';
-import { GithubIcon, InstagramIcon, LinkedinIcon } from '@/components/SocialIcons';
+import { InstagramIcon, LinkedinIcon } from '@/components/SocialIcons';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="border-t border-[#E2E8F0] bg-[#F8FAFC] text-[#475569]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -12,7 +17,10 @@ export default function Footer() {
           <div className="lg:col-span-2 space-y-4">
             <AdviksLogo href="/" />
             <p className="text-sm text-[#475569] leading-relaxed max-w-sm">
-              Empowering ambitious Indian and global brands with scalable custom software architectures, AI sentiment pipelines, and high-ROI digital performance marketing.
+              {t(
+                'footer.tagline',
+                'Empowering ambitious Indian and global brands with reliable custom software solutions, customer intelligence tools, and high-ROI digital performance marketing.'
+              )}
             </p>
 
             {/* Social Icons */}
@@ -47,7 +55,7 @@ export default function Footer() {
           {/* Capabilities */}
           <div>
             <h4 className="text-xs font-bold text-[#0A224E] tracking-wider uppercase mb-4">
-              Capabilities
+              {t('footer.capabilities', 'Capabilities')}
             </h4>
             <ul className="space-y-2.5 text-sm font-semibold">
               <li>
@@ -86,7 +94,7 @@ export default function Footer() {
           {/* Featured Platforms & Products */}
           <div>
             <h4 className="text-xs font-bold text-[#0A224E] tracking-wider uppercase mb-4">
-              Our Products & Work
+              {t('footer.productsWork', 'Our Products & Work')}
             </h4>
             <ul className="space-y-2.5 text-sm font-semibold">
               <li>
@@ -155,7 +163,7 @@ export default function Footer() {
           {/* Contact Details */}
           <div>
             <h4 className="text-xs font-bold text-[#0A224E] tracking-wider uppercase mb-4">
-              Get in Touch
+              {t('footer.headquarters', 'Headquarters & Contact')}
             </h4>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-2.5">

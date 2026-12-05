@@ -55,11 +55,11 @@ export default function AgencyComparisonCard() {
           <ul className="space-y-3.5 text-xs text-slate-700">
             <li className="flex items-start gap-2.5">
               <CheckCircle className="w-3.5 h-3.5 text-[#0062E6] shrink-0 mt-0.5" />
-              <span><strong>Unified Sprint Room:</strong> Next.js full-stack engineers and ROAS media buyers collaborate in the exact same daily standup.</span>
+              <span><strong>Unified Team Room:</strong> Software builders and ROAS media buyers collaborate in the exact same daily standup.</span>
             </li>
             <li className="flex items-start gap-2.5">
               <CheckCircle className="w-3.5 h-3.5 text-[#0062E6] shrink-0 mt-0.5" />
-              <span><strong>0.4s Sub-Second Speed:</strong> Custom Next.js Edge landing pages engineered specifically to maximize Google Ads Quality Score and reduce CPC.</span>
+              <span><strong>Sub-Second Speed:</strong> Custom high-speed landing pages designed specifically to maximize Google Ads Quality Score and reduce CPC.</span>
             </li>
             <li className="flex items-start gap-2.5">
               <CheckCircle className="w-3.5 h-3.5 text-[#0062E6] shrink-0 mt-0.5" />

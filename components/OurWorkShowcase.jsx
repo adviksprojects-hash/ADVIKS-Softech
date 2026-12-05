@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useEmployeeAuth } from '@/context/EmployeeAuthContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { INITIAL_WEBSITE_PROJECTS } from '@/lib/showcaseData';
 import {
   ExternalLink,
@@ -10,17 +11,14 @@ import {
   CheckCircle2,
   Sparkles,
   ArrowRight,
-  Globe,
-  TrendingUp,
-  Zap,
   Layers,
   Eye,
   X,
-  Code2,
 } from 'lucide-react';
 
 export default function OurWorkShowcase() {
   const { websiteProjects } = useEmployeeAuth();
+  const { t } = useLanguage();
   const [modalProject, setModalProject] = useState(null);
 
   const projectsToDisplay =
@@ -44,10 +42,13 @@ export default function OurWorkShowcase() {
               <span>Selected Work: {projectsToDisplay.length} Live Commercial Platforms &amp; SaaS Systems</span>
             </div>
             <h2 id="our-work-heading" className="text-3xl sm:text-5xl font-black text-[#0A224E] tracking-tight">
-              Real Businesses. Shipped Software. Quantifiable Outcomes.
+              {t('work.title', 'Real Businesses. Delivered Platforms. Measurable Outcomes.')}
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[#475569] max-w-3xl leading-relaxed">
-              Explore live production web platforms, SaaS applications, and enterprise systems engineered and scaled by ADVIKS Softech.
+              {t(
+                'work.subtitle',
+                'Explore live web platforms, business applications, and digital growth systems launched and scaled by ADVIKS Softech.'
+              )}
             </p>
           </div>
 
@@ -169,26 +170,15 @@ export default function OurWorkShowcase() {
                 )}
               </div>
 
-              {/* Card Footer: Tech Stack Badges */}
-              <div className="pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap gap-1.5">
-                  {(proj.tech || []).map((t, tIdx) => (
-                    <span
-                      key={tIdx}
-                      className="px-2 py-0.5 text-[10px] rounded bg-[#F8FAFC] text-slate-600 font-mono border border-slate-200"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-
+              {/* Card Footer */}
+              <div className="pt-4 border-t border-[#E2E8F0] flex items-center justify-end gap-2">
                 <a
                   href={proj.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-xs font-bold text-[#0062E6] hover:text-[#0A224E] flex items-center gap-1 transition-colors"
                 >
-                  <span>Explore Architecture</span>
+                  <span>Visit Live Platform</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -238,18 +228,6 @@ export default function OurWorkShowcase() {
                         {proj.tagline || proj.subtitle || proj.description}
                       </p>
                     </div>
-                  </div>
-
-                  {/* Center: Tech tags */}
-                  <div className="hidden xl:flex items-center gap-1.5 shrink-0">
-                    {(proj.tech || []).slice(0, 3).map((t, idx) => (
-                      <span
-                        key={idx}
-                        className="px-2 py-0.5 text-[10px] rounded bg-slate-100 text-slate-600 font-mono"
-                      >
-                        {t}
-                      </span>
-                    ))}
                   </div>
 
                   {/* Right: Actions */}
@@ -365,23 +343,6 @@ export default function OurWorkShowcase() {
                     </div>
                   </div>
                 )}
-
-                {/* Tech Stack */}
-                <div>
-                  <span className="text-xs font-bold text-[#0A224E] uppercase tracking-wider block mb-2">
-                    Production Stack
-                  </span>
-                  <div className="flex flex-wrap gap-2">
-                    {(modalProject.tech || []).map((t, idx) => (
-                      <span
-                        key={idx}
-                        className="px-2.5 py-1 text-xs rounded-lg bg-[#F8FAFC] border border-slate-200 text-slate-700 font-mono"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
 
                 <div className="pt-4 flex items-center justify-end gap-3 border-t border-slate-200">
                   <button

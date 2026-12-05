@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { useEmployeeAuth } from '@/context/EmployeeAuthContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { INITIAL_WEBSITE_PROJECTS } from '@/lib/showcaseData';
 import {
   ExternalLink,
@@ -22,6 +23,7 @@ import {
 
 export default function PortfolioPage() {
   const { websiteProjects } = useEmployeeAuth();
+  const { t } = useLanguage();
   const [activeFilter, setActiveFilter] = useState('ALL');
 
   const allProjects =
@@ -58,13 +60,16 @@ export default function PortfolioPage() {
           <div className="text-center max-w-3xl mx-auto mb-16">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-blue-200 text-xs font-extrabold text-[#0062E6] mb-6">
               <Sparkles className="w-3.5 h-3.5 text-[#FF8800]" />
-              <span>Production Portfolio & Case Studies</span>
+              <span>{t('portfolio.badge', 'Production Portfolio & Case Studies')}</span>
             </div>
             <h1 className="text-4xl sm:text-5xl font-extrabold text-[#0A224E] tracking-tight">
-              Software That Powers Real Business
+              {t('portfolio.title', 'Software That Powers Real Business')}
             </h1>
             <p className="mt-4 text-base sm:text-lg text-[#475569] leading-relaxed">
-              Explore live production platforms, SaaS architectures, and acquisition funnels engineered by ADVIKS Softech.
+              {t(
+                'portfolio.subtitle',
+                'Explore live business platforms, management portals, and customer acquisition funnels built by ADVIKS Softech.'
+              )}
             </p>
           </div>
 
@@ -164,18 +169,6 @@ export default function PortfolioPage() {
                       </div>
                     </div>
                   )}
-
-                  {/* Solution Capabilities */}
-                  <div className="flex flex-wrap gap-1.5 mb-6">
-                    {(project.tech || []).map((t, idx) => (
-                      <span
-                        key={idx}
-                        className="px-2.5 py-1 text-xs rounded-lg bg-[#F8FAFC] text-[#0A224E] font-semibold border border-slate-200"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
                 </div>
 
                 {/* Footer URL / CTA */}
@@ -201,7 +194,7 @@ export default function PortfolioPage() {
           {/* CTA Banner */}
           <div className="rounded-3xl bg-gradient-to-r from-[#0A224E] via-[#0062E6] to-[#0A224E] p-8 sm:p-12 text-white text-center max-w-4xl mx-auto shadow-2xl relative overflow-hidden">
             <h2 className="text-2xl sm:text-3xl font-extrabold mb-3">
-              Need a High-Performance Digital Product or Scaled Growth Engine?
+              {t('portfolio.ctaTitle', 'Need a High-Performance Digital Product or Scaled Growth Engine?')}
             </h2>
             <p className="text-sm text-blue-100 max-w-xl mx-auto mb-6 leading-relaxed">
               Book a 30-minute discovery consultation with our engineering and performance leads. We inspect your stack, pinpoint bottlenecks, and map out your sprint SOW.
